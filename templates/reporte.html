@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Reporte</title></head>
+<body style="font-family: Arial;">
+    <h2>📊 Reporte de Ventas por Destino</h2>
+    <table border="1" cellpadding="5">
+        <tr><th>Destino</th><th>Total Vendido</th><th>Cantidad de Reservas</th></tr>
+        {% for r in resultados %}
+        <tr><td>{{r.destino}}</td><td>${{r.total_ventas}}</td><td>{{r.cantidad_reservas}}</td></tr>
+        {% endfor %}
+    </table>
+    <br><a href="/">Volver</a>
+</body>
+</html>
