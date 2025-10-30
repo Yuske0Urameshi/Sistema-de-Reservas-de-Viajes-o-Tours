@@ -1,14 +1,46 @@
 <!DOCTYPE html>
-<html>
-<head><title>Reporte</title></head>
-<body style="font-family: Arial;">
-    <h2>📊 Reporte de Ventas por Destino</h2>
-    <table border="1" cellpadding="5">
-        <tr><th>Destino</th><th>Total Vendido</th><th>Cantidad de Reservas</th></tr>
-        {% for r in resultados %}
-        <tr><td>{{r.destino}}</td><td>${{r.total_ventas}}</td><td>{{r.cantidad_reservas}}</td></tr>
-        {% endfor %}
-    </table>
-    <br><a href="/">Volver</a>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Ventas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Reporte de Ventas por Destino</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Inicio</a>
+            <a href="{{ url_for('paquetes') }}">Paquetes</a>
+            <a href="{{ url_for('clientes') }}">Clientes</a>
+            <a href="{{ url_for('reservas') }}">Reservas</a>
+            <a href="{{ url_for('reporte') }}">Reporte</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% if resultados %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Destino</th>
+                    <th>Total de Ventas (Bs)</th>
+                    <th>Cantidad de Reservas</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fila in resultados %}
+                <tr>
+                    <td>{{ fila.destino }}</td>
+                    <td>{{ "%.2f"|format(fila.total_ventas) }}</td>
+                    <td>{{ fila.cantidad_reservas }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="mensaje">No hay registros de ventas todavía.</p>
+        {% endif %}
+    </main>
 </body>
 </html>

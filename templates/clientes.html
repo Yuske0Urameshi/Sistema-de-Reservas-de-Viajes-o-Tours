@@ -1,21 +1,43 @@
 <!DOCTYPE html>
-<html>
-<head><title>Clientes</title></head>
-<body style="font-family: Arial;">
-    <h2>👤 Registro de Clientes</h2>
-    <form method="post">
-        Nombre: <input name="nombre" required>
-        Email: <input name="email">
-        Teléfono: <input name="telefono">
-        <button type="submit">Guardar</button>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Clientes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Clientes</h1>
+    <nav>
+      <a href="{{ url_for('index') }}">Inicio</a>
+      <a href="{{ url_for('paquetes') }}">Paquetes</a>
+      <a href="{{ url_for('clientes') }}">Clientes</a>
+      <a href="{{ url_for('reservas') }}">Reservas</a>
+      <a href="{{ url_for('reporte') }}">Reportes</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Registrar Cliente</h2>
+    <form method="post" action="{{ url_for('clientes') }}">
+      <input type="text" name="nombre" placeholder="Nombre completo" required>
+      <input type="email" name="email" placeholder="Correo electrónico">
+      <input type="tel" name="telefono" placeholder="Teléfono">
+      <button type="submit">Guardar Cliente</button>
     </form>
-    <h3>Lista de Clientes</h3>
-    <table border="1" cellpadding="5">
-        <tr><th>ID</th><th>Nombre</th><th>Email</th><th>Teléfono</th></tr>
-        {% for c in clientes %}
-        <tr><td>{{c.id}}</td><td>{{c.nombre}}</td><td>{{c.email}}</td><td>{{c.telefono}}</td></tr>
-        {% endfor %}
+
+    <h2>Lista de Clientes</h2>
+    <table>
+      <tr><th>ID</th><th>Nombre</th><th>Email</th><th>Teléfono</th></tr>
+      {% for c in clientes %}
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.nombre }}</td>
+        <td>{{ c.email }}</td>
+        <td>{{ c.telefono }}</td>
+      </tr>
+      {% endfor %}
     </table>
-    <br><a href="/">Volver</a>
+  </main>
 </body>
 </html>
